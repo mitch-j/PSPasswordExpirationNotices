@@ -28,7 +28,8 @@ function Send-AdminExpirationEmail {
     )
 
     # Import the HTML template that will be used for the summary email sent to admins.
-    [string]$AdminEmail = Get-Content $ConfigurationParameters.AdminEmailTemplate
+
+    $EmailTemplate = Get-Content -Path $ConfigurationParameters.AdminEmailTemplate -Encoding UTF8 -Raw
 
     $AdminEmailSubject = $ConfigurationParameters.AdminEmailSubject
     $adminEmailTo = $ConfigurationParameters.adminEmailTo
@@ -246,7 +247,7 @@ function Send-AdminExpirationEmail {
     $AdminEmail = $AdminEmail -replace "<<AdminSummary>>",$AdminSummary
     $AdminEmailSubject = $AdminEmailSubject -replace "<<CompanyName>>", $ConfigurationParameters.CompanyName
 
-    $AdminEmail = $AdminEmail.ToString()
+
     # Send the email
     Send-Mailmessage -smtpServer $EmailParameters.EmailServer -from $EmailParameters.EmailFrom -to $adminemailto -subject $AdminEmailSubject -body $AdminEmail -bodyasHTML -Encoding $EmailParameters.EmailEncoding -ErrorAction Stop
 }
