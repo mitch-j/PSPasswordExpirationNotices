@@ -25,8 +25,7 @@ function Send-UserExpirationEmail {
     )
 
     # Import the HTML template that will be used for the email sent to users.
-    [string]$EmailTemplate = Get-Content $ConfigurationParameters.UserEmailTemplate
-
+    $EmailTemplate = Get-Content -Path $ConfigurationParameters.UserEmailTemplate -Encoding UTF8 -Raw
     # Fill in the email data that's the same for all users
     $EmailTemplate = $EmailTemplate -replace "<<CompanyName>>", $ConfigurationParameters.CompanyName
     $EmailTemplate = $EmailTemplate -replace "<<webmail>>", $ConfigurationParameters.webmail
@@ -65,7 +64,6 @@ function Send-UserExpirationEmail {
             $UserEmailSubject = $UserEmailSubject -replace "<<CompanyName>>", $ConfigurationParameters.CompanyName
             $UserEmailSubject = $UserEmailSubject -replace "<<userMessage>>",$user.usermessage
             
-            $UserEmail = $UserEmail.ToString()
             # Send the email
             Send-Mailmessage -smtpServer $EmailParameters.EmailServer -from $EmailParameters.EmailFrom -to $emailaddress -subject $UserEmailSubject -body $UserEmail -bodyasHTML -priority High -Encoding $EmailParameters.EmailEncoding -ErrorAction SilentlyContinue
         }

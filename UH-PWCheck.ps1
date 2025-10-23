@@ -5,6 +5,10 @@
 . .\Public\Send-UserExpirationEmail.ps1
 . .\Public\Start-PasswordExpirationNotices.ps1
 
+$PSDefaultParameterValues['Out-File:Encoding']   = 'utf8'
+$PSDefaultParameterValues['Set-Content:Encoding'] = 'utf8'
+$PSDefaultParameterValues['Add-Content:Encoding'] = 'utf8'
+
 $EmailParameters = @{
     EmailFrom            = "helpdesk@unitedhardware.com"
     EmailTo              = "helpdesk@unitedhardware.com" # your default email field
@@ -16,7 +20,7 @@ $EmailParameters = @{
     EmailServerPort      = "587"
     EmailServerLogin     = ""
     EmailServerEnableSSL = 1
-    EmailEncoding        = "Unicode"
+    EmailEncoding        = "UTF-8"
 }
 
 $ConfigurationParameters = @{
